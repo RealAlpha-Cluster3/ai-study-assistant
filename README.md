@@ -52,3 +52,5 @@ Tested on 12 auto-generated study questions and 5 unrelated general-knowledge qu
 4. Run the `StudyAssistantEngine` and model discovery cells.
 5. Run the **Gradio UI cell** (`app.launch(share=True)`) and open the interface or the generated `*.gradio.live` link.
 6. Upload a `.pdf` or `.txt` file, click **Index Document**, and start asking questions. *(Optional: upload a PDF to `/content/` and run the last cell to reproduce the evaluation benchmark.)*
+7. You can  Upload `GCNN.pdf` (included in this repository) or any `.pdf` / `.txt` study material, click **Index Document**, and start asking questions.
+8. *(Optional — Reproduce Benchmark)* Upload `GCNN.pdf` into Google Colab's `/content/` folder and run the final evaluation cell to reproduce the exact metrics above.
