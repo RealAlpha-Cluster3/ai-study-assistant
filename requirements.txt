@@ -1,0 +1,15 @@
+langchain
+langchain-community
+langchain-huggingface
+langchain-google-genai
+langchain-text-splitters
+faiss-cpu
+pypdf
+gradio
+sentence-transformers
+pdf2image
+pytesseract
+google-genai
+numpy
+pandas
+matplotlib
