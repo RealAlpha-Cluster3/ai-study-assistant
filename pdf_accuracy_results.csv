@@ -1,0 +1,73 @@
+question,gold_page,retrieved_pages,hit@4,rr,rag_kw_acc,base_kw_acc,rag_sem_acc,base_sem_acc,rag_time_s,base_time_s,rag_answer
+What property must a mapping layer Φ have between G-spaces in order for a representation space to obtain its structure from connected representation spaces?,2,"[2, 2, 2, 5]",TRUE,1,FALSE,FALSE,TRUE,FALSE,50.12,1.27,"Based on the provided document, for a representation space to obtain its structure from connected representation spaces, the mapping layer $\Phi$ must be **structure preserving**, which means it has to be **equivariant**. 
+
+Key concept:
+* **Equivariance**: Defined by the equation $\Phi(T_g x) = T'_g \Phi(x)$, meaning that transforming an input $x$ and then passing it through $\Phi$ gives the same result as first mapping $x$ through $\Phi$ and then transforming the representation.
+
+_Sources: pages 2, 5_"
+"What optimization algorithm, initial learning rate, and momentum were used for training the ResNets?",8,"[8, 8, 8, 7]",TRUE,1,TRUE,TRUE,TRUE,FALSE,0.6,7.24,"Based on the provided context, here are the details for training the ResNets:
+
+* **Optimization Algorithm:** Stochastic gradient descent
+* **Initial Learning Rate:** 0.05
+* **Momentum:** 0.9
+
+_Sources: pages 7, 8_"
+"What happens when you correlate a rotated image Lrf with a filter psi, according to the excerpt?",5,"[5, 11, 5, 4]",TRUE,1,TRUE,FALSE,TRUE,FALSE,0.96,1.01,"Based on the provided context, when you correlate a rotated image $L_r f$ with a filter $\psi$:
+
+* It is **not the same** as first convolving and then rotating the result.
+* The correlation of a rotated image $L_r f$ with a filter $\psi$ is **equal to the rotation by $r$ of the original image $f$ convolved with the inverse-rotated filter $L_{r^{-1}} \psi$**.
+* Mathematically expressed as: 
+  **$[[L_r f] \star \psi](x) = L_r[f \star [L_{r^{-1}} \psi]](x)$**
+
+_Sources: pages 4, 5, 11_"
+How many images are contained in the validation set of the rotated MNIST dataset as described in the experiments section?,7,"[7, 7, 7, 7]",TRUE,1,TRUE,FALSE,TRUE,TRUE,0.72,1.19,"Based on the provided context, the validation set of the rotated MNIST dataset contains **2000** images.
+
+_Sources: pages 7_"
+What operations are involved in both the forward and backward passes of Group Equivariant Convolutional Networks according to the excerpt?,12,"[4, 4, 5, 5]",FALSE,0,FALSE,FALSE,FALSE,FALSE,2.48,1.43,"Hello! I would love to help you with your question, but **I am unsure** because you didn't include the excerpt! 
+
+If you can share the text or excerpt you are referring to, I will gladly read through it and explain the operations involved in the forward and backward passes of Group Equivariant Convolutional Networks clearly and simply for you, complete with an example!
+
+_(Not found in your document, answered from general knowledge.)_"
+What three integers are used in the convenient parameterization of the group p4?,3,"[3, 3, 3, 4]",TRUE,1,FALSE,FALSE,TRUE,FALSE,0.77,1.63,"Based on the provided context, the group p4 is parameterized in terms of the three integers:
+* **$r$**
+* **$u$**
+* **$v$**
+
+_Sources: pages 3, 4_"
+Which authors published the work titled 'Deeply-Supervised Nets' in the Proceedings of the Eighteenth International Conference on Artificial Intelligence and Statistics (AISTATS) in 2015?,10,"[10, 8, 2, 9]",TRUE,1,FALSE,FALSE,TRUE,TRUE,0.73,3.41,"Based on the provided context, the authors of ""Deeply-Supervised Nets"" are:
+
+* **Lee, C.**
+* **Xie, S.**
+* **Gallagher, P.W.**
+* **Zhang, Z.**
+* **Tu, Z.**
+
+_Sources: pages 2, 8, 9, 10_"
+"How many planar patches are associated with a p4m function, and what elements are they associated with?",4,"[4, 4, 4, 8]",TRUE,1,FALSE,FALSE,TRUE,FALSE,0.94,9.75,"Based on the provided context, here are the key details about a p4m function:
+
+* **Number of planar patches:** A p4m function has **8** planar patches.
+* **Associated elements:** Each patch is associated with a mirroring ($m$) and a rotation ($r$).
+
+_Sources: pages 4, 8_"
+How is the notion of 'stride' generalized in a G-CNN according to the text?,6,"[6, 4, 1, 1]",TRUE,1,TRUE,FALSE,TRUE,FALSE,0.93,0.85,"Based on the provided text, the notion of ""stride"" in a G-CNN is generalized by **subsampling on a subgroup $H \subset G$**. 
+
+Key details include:
+* **$H$ is a subset of $G$** that is itself a group (meaning it is closed under multiplication and inverses).
+* The resulting subsampled feature map is **equivariant to $H$** rather than $G$.
+
+_Sources: pages 1, 4, 6_"
+What new type of layer do Group equivariant Convolutional Neural Networks (G-CNNs) use that provides a substantially higher degree of weight sharing?,1,"[1, 1, 8, 1]",TRUE,1,TRUE,FALSE,TRUE,TRUE,9.64,3.05,"Based on the provided context, Group equivariant Convolutional Neural Networks (G-CNNs) use the following new type of layer:
+
+* **G-convolutions**: A new type of layer that enjoys a substantially higher degree of weight sharing than regular convolution layers.
+
+_Sources: pages 1, 8_"
+Which organizations provided research support for the work on Group Equivariant Convolutional Networks according to the acknowledgements?,9,"[1, 2, 8, 2]",FALSE,0,FALSE,FALSE,FALSE,FALSE,12.88,4.46,"To answer your question accurately, I need a bit more context. Could you please share the text, paper, or link where you found this information? 
+
+Research papers often have different authors and funding sources depending on the specific publication (for example, the original paper by Taco Cohen and Max Welling, or later follow-up papers). Once you provide the text or the title of the specific paper you are looking at, I would be happy to check the acknowledgements and explain the answer clearly for you!
+
+_(Not found in your document, answered from general knowledge.)_"
+What mechanism must be used when multiple kernels write to the same cell i to avoid concurrency problems during the gradient computation of the indexing operation?,11,"[11, 11, 11, 7]",TRUE,1,FALSE,FALSE,TRUE,TRUE,11.64,112.3,"Based on the provided context, to avoid concurrency problems when multiple kernels write to the same cell $i$ during the gradient computation of the indexing operation, the following mechanism must be used:
+
+* **Atomic operations**: The additions must be done using atomic operations.
+
+_Sources: pages 7, 11_"
