@@ -1,1 +1,731 @@
+\documentclass[12pt,a4paper]{article}
 
+\usepackage[margin=1in, headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue}
+\onehalfspacing
+\captionsetup{font=small, labelfont=bf}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{Section \thesection}{}}
+\fancyhead[L]{\small AI Study Assistant using LLM and RAG}
+\fancyhead[R]{\small \leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red!60!black},
+  breaklines=true,
+  frame=single,
+  language=Python,
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+\tikzset{
+  box/.style={rectangle, draw, rounded corners, minimum width=2.6cm, minimum height=1cm,
+              align=center, fill=blue!8, font=\footnotesize},
+  decision/.style={diamond, draw, aspect=2.2, align=center, fill=yellow!15,
+                   font=\footnotesize, inner sep=1pt},
+  arrow/.style={-{Stealth}, thick}
+}
+
+\begin{document}
+
+% ====================== TITLE PAGE ======================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{0.5cm}
+{\Large \textbf{Jalpaiguri Government Engineering College}}\\[0.3cm]
+{\large Department of Information Technology}\\[1.5cm]
+
+{\Huge \textbf{AI Study Assistant}}\\[0.5cm]
+{\Large Using Large Language Models (LLM) and\\[0.1cm] Retrieval-Augmented Generation (RAG)}\\[1.8cm]
+
+{\large A Project Report Submitted in Partial Fulfilment of the Requirements\\
+for the Course \textbf{Artificial Intelligence / PCC IT 501B}}\\[1.8cm]
+
+\textbf{Submitted by}\\[0.4cm]
+\begin{tabular}{lll}
+\textbf{Rudranil Bera} & \hspace{1cm} & Roll No.: 24101106072\\[0.2cm]
+\textbf{Arunava Gure}  &              & Roll No.: 24101106076\\
+\end{tabular}\\[1.5cm]
+
+\textbf{Under the guidance of}\\[0.3cm]
+\textbf{Somnath Dhibar}\\
+Assistant Professor, Department of Information Technology\\[1.5cm]
+
+5th Semester, 3rd Year, 2026
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% ====================== CERTIFICATE ======================
+\pagenumbering{roman}
+\phantomsection
+\addcontentsline{toc}{section}{Certificate}
+\begin{center}
+{\Large \textbf{CERTIFICATE}}
+\end{center}
+
+\vspace{0.5cm}
+This is to certify that the project report entitled \textbf{``AI Study Assistant Using
+Large Language Models and Retrieval-Augmented Generation''} is a bona fide record of work
+carried out by \textbf{Rudranil Bera} and \textbf{Arunava Gure} under my supervision and
+guidance, in partial fulfilment of the requirements for the course
+\textbf{Artificial Intelligence / Subject Code: PCC IT 501B} in the Department of
+Information Technology, Jalpaiguri Government Engineering College, during the academic
+year 2026--2027.
+
+\vspace{2.5cm}
+\noindent
+\begin{tabular}{@{}p{7cm}p{7cm}@{}}
+\rule{5cm}{0.4pt} & \rule{5cm}{0.4pt}\\
+\textbf{Somnath Dhibar} & \textbf{Prof. Aditya Kumar Samanta}\\
+Project Supervisor & Head of the Department\\
+ & Information Technology\\
+\end{tabular}
+
+\newpage
+% ====================== DECLARATION ======================
+\phantomsection
+\addcontentsline{toc}{section}{Declaration}
+\begin{center}
+{\Large \textbf{DECLARATION}}
+\end{center}
+
+\vspace{0.5cm}
+We, \textbf{Rudranil Bera} and \textbf{Arunava Gure}, hereby declare that this project
+report titled \textbf{``AI Study Assistant Using Large Language Models and
+Retrieval-Augmented Generation''} is our original work. It has not been submitted
+elsewhere for any degree or diploma. All sources of information and open-source tools
+used have been duly acknowledged.
+
+\vspace{2cm}
+\noindent
+\begin{tabular}{@{}p{7cm}p{7cm}@{}}
+Rudranil Bera & Arunava Gure\\
+Roll No.: 24101106072 & Roll No.: 24101106076\\
+\end{tabular}
+
+\vspace{1cm}
+\noindent Date: 25/11/2026\hfill Place: Jalpaiguri
+
+\newpage
+% ====================== ACKNOWLEDGEMENT ======================
+\phantomsection
+\addcontentsline{toc}{section}{Acknowledgement}
+\section*{Acknowledgement}
+We express our sincere gratitude to our project supervisor, \textbf{Somnath Dhibar},
+for his valuable guidance, constant encouragement and constructive feedback throughout
+this project. His suggestions helped us shape the idea and improve the quality of our
+work.
+
+We are thankful to the Head of the Department, \textbf{Prof. Aditya Kumar Samanta}, and
+the faculty members of the Department of \textbf{Information Technology},
+\textbf{Jalpaiguri Government Engineering College}, for providing the academic
+environment and resources needed to complete this work.
+
+We also acknowledge the open-source community behind LangChain, Hugging Face
+Sentence-Transformers, FAISS, Tesseract OCR, Gradio, and the Google Gemini API, whose
+tools made this project possible. Finally, we thank our families and friends for their
+support and motivation.
+
+\vspace{1.5cm}
+\begin{flushright}
+Rudranil Bera\\
+Arunava Gure
+\end{flushright}
+
+\newpage
+% ====================== ABSTRACT ======================
+\phantomsection
+\addcontentsline{toc}{section}{Abstract}
+\section*{Abstract}
+Students often study from long PDF notes and textbooks, and finding a specific answer
+in them is slow. General-purpose Large Language Models (LLMs) answer questions fluently,
+but they do not know the content of a student's own material and may produce incorrect
+statements (hallucinations). This project presents an \textbf{AI Study Assistant} that
+combines an LLM with Retrieval-Augmented Generation (RAG). A student uploads a PDF or
+text file; the system extracts the text (using Optical Character Recognition for
+scanned or handwritten pages), splits it into overlapping chunks, converts the chunks to
+vector embeddings, and stores them in a FAISS index. For each question, the most
+relevant chunks are retrieved and passed to a Google Gemini model, which generates an
+answer grounded in the material together with page references. If no document is
+uploaded, or the document does not contain the answer, the assistant falls back to the
+model's general knowledge and tells the user that it has done so. The system is
+implemented in Python with LangChain, Sentence-Transformers, FAISS and Gradio, runs in
+Google Colab, and is evaluated for retrieval accuracy, answer accuracy, detection of
+out-of-document questions and response time against an LLM-only baseline.
+
+\medskip
+\noindent\textbf{Keywords:} Large Language Models, Retrieval-Augmented Generation,
+Study Assistant, Vector Database, OCR, Gemini, LangChain.
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+\pagenumbering{arabic}
+
+% ====================== 1. INTRODUCTION ======================
+\section{Introduction}
+\subsection{Background}
+Learning today relies heavily on digital material: lecture slides, e-books, research
+papers and scanned handwritten notes. Before an exam, a student often needs a quick
+explanation of one concept hidden inside hundreds of pages. Keyword search only works
+when the exact words are known, and reading everything is time consuming.
+
+Large Language Models such as GPT-3 \cite{brown2020} and Gemini \cite{gemini2023} explain
+concepts in natural language, but they are trained on general data and cannot see a
+particular student's notes. They can also state incorrect information with confidence, a
+problem known as hallucination \cite{ji2023}.
+
+\subsection{Problem Statement}
+To build an interactive study assistant that (i) answers questions using the content of
+the student's own documents, (ii) cites where the answer came from, (iii) works on scanned
+or handwritten PDFs, and (iv) still answers general questions when no document is
+available.
+
+\subsection{Objectives}
+\begin{itemize}[noitemsep]
+  \item Build a RAG pipeline for question answering over user-uploaded documents.
+  \item Support text-based and scanned/handwritten PDFs through OCR.
+  \item Reduce hallucination by grounding answers in retrieved context and showing page sources.
+  \item Provide a fallback to general knowledge when no document is uploaded or the answer is not in it.
+  \item Provide a simple web interface usable by students without technical knowledge.
+  \item Measure accuracy and performance and compare against an LLM-only baseline.
+\end{itemize}
+
+\subsection{Scope}
+The system handles PDF and plain-text files with English-language content. It is a
+prototype implemented in Google Colab and uses the Google Gemini API for generation.
+
+% ====================== 2. LITERATURE ======================
+\section{Literature Review and Previous Work}
+
+\subsection{Transformers and Large Language Models}
+The Transformer architecture introduced self-attention and replaced recurrent models for
+most language tasks \cite{vaswani2017}. BERT showed that large pre-trained bidirectional
+models can be fine-tuned for many tasks \cite{devlin2019}. GPT-3 demonstrated that very
+large models can perform tasks from a few examples in the prompt \cite{brown2020}, and
+Gemini extended this to multimodal inputs \cite{gemini2023}. These models store knowledge
+in their parameters, which is hard to update and does not cover private documents.
+
+\subsection{Hallucination in LLMs}
+Ji et al.\ \cite{ji2023} survey hallucination in natural language generation, where models
+produce fluent text that is unfaithful or factually wrong. In education this is risky,
+because a student may learn an incorrect fact.
+
+\subsection{Retrieval-Augmented Generation}
+Lewis et al.\ \cite{lewis2020} proposed RAG, which combines a retriever with a generator so
+that the output is conditioned on retrieved passages instead of only memorised knowledge.
+This improves factual grounding and allows the knowledge source to be updated without
+retraining. Gao et al.\ \cite{gao2023} survey RAG methods and organise them into naive,
+advanced and modular approaches. Our system follows the naive RAG pattern (index,
+retrieve, generate) with additional fallback logic.
+
+\subsection{Dense Retrieval and Sentence Embeddings}
+Dense Passage Retrieval \cite{karpukhin2020} showed that learned dense vectors can
+outperform keyword matching (such as BM25 \cite{robertson2009}) for finding relevant
+passages. Sentence-BERT \cite{reimers2019} produces sentence embeddings comparable with
+cosine similarity, and MiniLM \cite{wang2020} is a compact model that retains good quality
+at small size. We use the MiniLM-based \texttt{all-MiniLM-L6-v2} model.
+
+\subsection{Vector Search}
+FAISS \cite{johnson2021} is a library for efficient similarity search over dense vectors
+and is a common vector store in RAG systems. The design of the library is described in
+detail by Douze et al.\ \cite{douze2024}.
+
+\subsection{Optical Character Recognition}
+Tesseract \cite{smith2007} is an open-source OCR engine that converts images of text into
+machine-readable text. We use it for scanned PDFs.
+
+\subsection{Position of Retrieved Context}
+Liu et al.\ \cite{liu2023} found that LLMs use information at the start and end of a long
+context better than information in the middle. This motivates our choice of a small number
+of retrieved chunks ($k=4$) instead of filling the prompt with large amounts of text.
+
+\subsection{Evaluation of RAG Systems}
+RAGAS \cite{es2023} proposes reference-free metrics for RAG such as faithfulness and
+answer relevance. We use transparent, automated metrics (retrieval Hit@$k$, MRR, keyword
+accuracy, and LLM-as-a-Judge semantic accuracy) suitable for evaluating document-grounded
+question answering. Our semantic judge follows the LLM-as-a-Judge idea studied by Zheng
+et al.\ \cite{zheng2023}, who also note biases in such judges.
+
+\subsection{Frameworks and Interfaces}
+LangChain \cite{chase2022} provides components for chaining prompts, models, retrievers
+and parsers, and Gradio \cite{abid2019} allows quick creation of web interfaces for
+machine-learning applications.
+
+\subsection{LLMs and RAG in Education}
+Kasneci et al.\ \cite{kasneci2023} discuss the opportunities and challenges of LLMs in
+education, including the need for human oversight and fact checking. Swacha and Gracel
+\cite{swacha2025} survey RAG chatbots built for educational purposes, and Li et al.\
+\cite{li2025} systematically review RAG applications in education. Thway et al.\
+\cite{thway2024} study the effect of a RAG chatbot on student learning. Beyond basic RAG,
+Self-RAG \cite{asai2024} trains a model to decide when to retrieve and to critique its
+own output.
+
+\subsection{Comparison of Previous Work and Our Work}
+Table~\ref{tab:prevwork} relates each line of earlier research to what we use or add.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3.2cm}p{5.2cm}p{5.6cm}}
+\toprule
+\textbf{Previous work} & \textbf{Main contribution} & \textbf{How our work uses / extends it}\\
+\midrule
+Lewis et al.\ (RAG) \cite{lewis2020} & Retriever + generator for knowledge-intensive tasks & Used as the core idea; we add a fallback to general knowledge and page citations for students\\
+Karpukhin et al.\ (DPR) \cite{karpukhin2020} & Dense vectors beat keyword search for passage retrieval & We use dense embeddings to retrieve study-note passages\\
+Reimers \& Gurevych (SBERT) \cite{reimers2019} & Sentence embeddings for semantic similarity & Embedding model for chunks and questions\\
+Johnson et al.\ (FAISS) \cite{johnson2021} & Fast vector similarity search & Vector store of document chunks\\
+Smith (Tesseract) \cite{smith2007} & Open-source OCR & Added as a fallback so scanned/handwritten PDFs can be indexed\\
+Ji et al.\ \cite{ji2023} & Survey of hallucination & Motivates grounded prompting and the \texttt{NOT\_IN\_DOCUMENT} rule\\
+Liu et al.\ \cite{liu2023} & Context position affects LLM use & Motivates small $k$ and short, focused context\\
+Es et al.\ (RAGAS) \cite{es2023} & Automatic RAG evaluation metrics & Inspires our dual keyword and semantic judge evaluation design\\
+\bottomrule
+\end{tabular}
+\caption{Previous research compared with our work.}
+\label{tab:prevwork}
+\end{table}
+
+\subsection{Comparison with Existing Approaches and Tools}
+Table~\ref{tab:featurecmp} compares typical approaches on features that matter to a
+student. Entries for third-party products are generalised and can differ between versions,
+so they should be read as typical behaviour rather than a guarantee.
+
+\begin{table}[htbp]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{5.2cm}cccc}
+\toprule
+\textbf{Feature} & \textbf{Plain LLM chat} & \textbf{Keyword search} & \textbf{Typical RAG demo} & \textbf{Our system}\\
+\midrule
+Uses the student's own document & No & Yes & Yes & \textbf{Yes}\\
+Meaning-based (semantic) search & -- & No & Yes & \textbf{Yes}\\
+Natural-language explanation & Yes & No & Yes & \textbf{Yes}\\
+Page-level source citation & No & Partial & Partial & \textbf{Yes}\\
+Scanned / handwritten PDFs (OCR) & No & No & No & \textbf{Yes}\\
+Works with no document uploaded & Yes & No & No & \textbf{Yes}\\
+Detects ``not in document'' & No & -- & Partial & \textbf{Yes}\\
+Tells user when answer is not from the document & No & -- & No & \textbf{Yes}\\
+Automatic model fallback on API error & -- & -- & No & \textbf{Yes}\\
+Open and customisable code & -- & -- & Yes & \textbf{Yes}\\
+\bottomrule
+\end{tabular}}
+\caption{Feature comparison with common approaches.}
+\label{tab:featurecmp}
+\end{table}
+
+\subsection{Research Gap}
+Many simple RAG demos fail when no document is uploaded, when the question lies outside
+the document, or when the notes are scanned. This project addresses these cases
+explicitly and measures the effect.
+
+% ====================== 3. METHODOLOGY ======================
+\section{Methodology}
+This section describes the design of the proposed system, the document indexing
+pipeline, the query pipeline, prompt design and fallback strategy. The evaluation
+procedure is described in Section~\ref{sec:eval}.
+
+\subsection{System Architecture}
+The methodology follows the Retrieval-Augmented Generation approach \cite{lewis2020}
+in two phases. In the \textbf{indexing phase}, an uploaded document is converted into
+searchable vectors. In the \textbf{query phase}, the question is matched against these
+vectors and an LLM produces the answer (Figure~\ref{fig:arch}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  % Indexing phase (top row)
+  \node[box] (up)  at (0,0)    {Upload\\PDF / TXT};
+  \node[box] (ext) at (3.2,0)  {Text extraction\\(PyPDF / OCR)};
+  \node[box] (chk) at (6.4,0)  {Chunking\\(800 / 120)};
+  \node[box] (emb) at (9.6,0)  {Embeddings\\MiniLM-L6-v2};
+  \node[box, fill=green!12] (db) at (12.8,0) {FAISS\\vector store};
+  % Query phase (bottom row)
+  \node[box, fill=green!12] (q)  at (0,-2.8)    {User\\question};
+  \node[box] (qe) at (3.2,-2.8)  {Question\\embedding};
+  \node[box] (ret) at (6.4,-2.8) {Top-$k$\\retrieval};
+  \node[box] (llm) at (9.6,-2.8) {Gemini LLM\\+ prompt};
+  \node[box, fill=orange!18] (ans) at (12.8,-2.8) {Answer +\\page sources};
+
+  \draw[arrow] (up) -- (ext);
+  \draw[arrow] (ext) -- (chk);
+  \draw[arrow] (chk) -- (emb);
+  \draw[arrow] (emb) -- (db);
+  \draw[arrow] (q) -- (qe);
+  \draw[arrow] (qe) -- (ret);
+  \draw[arrow] (ret) -- (llm);
+  \draw[arrow] (llm) -- (ans);
+  \draw[arrow] (db.south) -- ++(0,-1.0) -| (ret.north);
+
+  \node[font=\footnotesize\bfseries] at (-2.2,0)    {Indexing};
+  \node[font=\footnotesize\bfseries] at (-2.2,-2.8) {Query};
+\end{tikzpicture}}
+\caption{Architecture of the AI Study Assistant.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Document Indexing Pipeline}
+\begin{enumerate}
+  \item \textbf{Document acquisition.} The student uploads a PDF or TXT file in the
+        Gradio interface and clicks \emph{Index Document}.
+  \item \textbf{Text extraction.} PyPDF reads PDF text page by page. If fewer than 100
+        characters are found in the whole file, it is treated as scanned or handwritten:
+        the pages are converted to images with \texttt{pdf2image} and read by Tesseract OCR.
+  \item \textbf{Chunking.} The text is split into chunks of 800 characters with an overlap
+        of 120 characters, so that sentences on a boundary stay available in both
+        neighbouring chunks.
+  \item \textbf{Embedding.} Each chunk is converted to a 384-dimensional vector by
+        \texttt{all-MiniLM-L6-v2}.
+  \item \textbf{Indexing.} The vectors and their page metadata are stored in FAISS.
+\end{enumerate}
+
+\subsection{Query Processing Pipeline}
+\begin{enumerate}
+  \item \textbf{Question input.} The student types a question in the chat window.
+  \item \textbf{Retrieval.} The question is embedded with the same model and the $k=4$
+        most similar chunks are fetched from FAISS.
+  \item \textbf{Generation.} The chunks (labelled with page numbers) and the question are
+        placed in a prompt that tells Gemini to answer \emph{only} from the context, or
+        reply \texttt{NOT\_IN\_DOCUMENT}.
+  \item \textbf{Response.} The answer is returned with the page numbers of the sources.
+\end{enumerate}
+
+\subsection{Prompt Design}
+The grounded prompt is shown below; the placeholders are filled at run time.
+\begin{lstlisting}[language={}]
+You are a helpful AI Study Assistant. Answer the student's
+question using ONLY the context below. Be clear and concise,
+and use bullet points or bold text for key concepts.
+If the context does not contain the answer, reply with
+exactly: NOT_IN_DOCUMENT
+
+Context:
+{context}
+
+Question: {question}
+\end{lstlisting}
+
+\subsection{Fallback Strategy}
+Figure~\ref{fig:logic} shows how each question is handled, so that the assistant remains
+useful with or without a document.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.9cm]
+  \node[box, fill=green!12] (s) at (0,0) {User question};
+  \node[decision] (d1) at (0,-2.0) {Document\\indexed?};
+  \node[box, fill=orange!18, minimum width=4.6cm] (g1) at (6,-2.0) {Answer from LLM\\general knowledge};
+  \node[box, minimum width=4.6cm] (r) at (0,-4.4) {Retrieve top-4 chunks\\+ grounded prompt};
+  \node[decision] (d2) at (0,-6.7) {Answer found\\in document?};
+  \node[box, fill=orange!18, minimum width=4.6cm] (g2) at (6,-6.7) {General-knowledge answer\\+ ``not from document'' note};
+  \node[box, fill=green!12, minimum width=4.6cm] (o) at (0,-9.0) {Grounded answer\\+ page sources};
+
+  \draw[arrow] (s) -- (d1);
+  \draw[arrow] (d1) -- node[above, font=\footnotesize]{No} (g1);
+  \draw[arrow] (d1) -- node[right, font=\footnotesize]{Yes} (r);
+  \draw[arrow] (r) -- (d2);
+  \draw[arrow] (d2) -- node[above, font=\footnotesize]{No} (g2);
+  \draw[arrow] (d2) -- node[right, font=\footnotesize]{Yes} (o);
+\end{tikzpicture}
+\caption{Decision logic of the assistant.}
+\label{fig:logic}
+\end{figure}
+
+\begin{algorithm}[htbp]
+\caption{Answering a question}
+\begin{algorithmic}[1]
+\Require question $q$, vector store $V$ (may be empty)
+\If{$V$ is empty}
+  \State \Return \Call{LLM}{general prompt, $q$}
+\EndIf
+\State $C \gets$ top-$k$ chunks of $V$ most similar to $q$
+\State $a \gets$ \Call{LLM}{grounded prompt, $C$, $q$}
+\If{$a$ contains \texttt{NOT\_IN\_DOCUMENT}}
+  \State \Return \Call{LLM}{general prompt, $q$} + ``not from document'' note
+\EndIf
+\State \Return $a$ + page numbers of $C$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Model Fallback}
+A priority list of Gemini models is tried in order (\texttt{gemini-2.5-flash},
+\texttt{gemini-2.5-flash-lite}, \texttt{gemini-2.5-pro}). If a model is unavailable or its
+quota is exhausted, the next one is used, which makes the system more robust.
+
+% ====================== 4. IMPLEMENTATION ======================
+\section{Implementation}
+\subsection{Tools and Technologies}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Technology}\\
+\midrule
+Language & Python 3\\
+Environment & Google Colab\\
+Orchestration & LangChain\\
+Embedding model & Sentence-Transformers \texttt{all-MiniLM-L6-v2}\\
+Vector store & FAISS\\
+LLM & Google Gemini 2.5 (via API)\\
+OCR & Tesseract, pdf2image\\
+Interface & Gradio\\
+\bottomrule
+\end{tabular}
+\caption{Technologies used.}
+\label{tab:tools}
+\end{table}
+
+\subsection{Related Open-Source Repositories}
+The main open-source repositories related to this work are:
+\begin{itemize}[noitemsep]
+  \item LangChain: \url{https://github.com/langchain-ai/langchain}
+  \item LangChain Google (Gemini): \url{https://github.com/langchain-ai/langchain-google}
+  \item Sentence-Transformers: \url{https://github.com/huggingface/sentence-transformers}
+  \item FAISS: \url{https://github.com/facebookresearch/faiss}
+  \item Tesseract OCR: \url{https://github.com/tesseract-ocr/tesseract}
+  \item pytesseract: \url{https://github.com/madmaze/pytesseract}
+  \item pdf2image: \url{https://github.com/Belval/pdf2image}
+  \item pypdf: \url{https://github.com/py-pdf/pypdf}
+  \item Gradio: \url{https://github.com/gradio-app/gradio}
+\end{itemize}
+
+\subsection{Key Parameters}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Chunk size / overlap & 800 / 120 characters\\
+Retrieved chunks $k$ & 4\\
+Embedding dimension & 384\\
+LLM temperature & 0.2\\
+OCR trigger & fewer than 100 extracted characters\\
+\bottomrule
+\end{tabular}
+\caption{Main system parameters.}
+\label{tab:params}
+\end{table}
+
+\subsection{Improvements Made During Development}
+\begin{itemize}[noitemsep]
+  \item Added OCR so scanned and handwritten PDFs can be indexed.
+  \item Replaced a single fixed model with automatic fallback across several Gemini models after
+        \texttt{404 NOT\_FOUND} errors for unavailable model names.
+  \item Changed the fallback loop so that quota errors also move on to the next model.
+  \item Added page citations so answers can be verified.
+  \item Added the general-knowledge fallback so the assistant works without a document.
+\end{itemize}
+
+% ====================== 5. EVALUATION ======================
+\section{Accuracy and Performance Evaluation}\label{sec:eval}
+
+\subsection{Experimental Setup}
+\begin{itemize}[noitemsep]
+  \item \textbf{Document:} \texttt{GCNN.pdf} (12 pages, English academic PDF).
+  \item \textbf{Test questions ($|Q|$):} 12 document-grounded questions automatically derived from sampled pages of the uploaded PDF, each paired with its gold 1-based page number, a reference answer, and required technical key terms.
+  \item \textbf{Out-of-document questions ($|Q_{\text{out}}|$):} 5 general-knowledge questions whose answers are absent from the uploaded PDF.
+  \item \textbf{Platform:} Google Colab (CPU runtime), \texttt{all-MiniLM-L6-v2} embeddings, FAISS flat L2 index, and Google Gemini 2.5 Flash.
+  \item \textbf{Baseline:} The identical Gemini model queried directly via \texttt{\_general()} without document retrieval.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+Let $Q$ denote the set of in-document test questions and $Q_{\text{out}}$ denote the set of out-of-document questions. We measure both retrieval quality and end-to-end answer accuracy:
+
+\begin{align}
+\text{Hit@}k &= \frac{1}{|Q|}\sum_{q\in Q}\mathbf{1}\big[\text{gold page}_q \in \text{top-}k\text{ retrieved pages}\big]\\
+\text{MRR} &= \frac{1}{|Q|}\sum_{q\in Q}\frac{1}{\text{rank}_q}\quad(\text{0 if gold page not in top-}k)\\
+\text{Acc}_{\text{kw}} &= \frac{1}{|Q|}\sum_{q\in Q}\mathbf{1}\big[\text{all required key terms } \subseteq \text{answer}_q\big]\\
+\text{Acc}_{\text{sem}} &= \frac{1}{|Q|}\sum_{q\in Q}\mathbb{I}_{\text{judge}}(\text{answer}_q, \text{reference}_q)\\
+\text{OOD Detection} &= \frac{\#\text{ out-of-document queries triggering fallback}}{|Q_{\text{out}}|}\\
+\bar{t}_{\text{resp}} &= \frac{1}{|Q|}\sum_{q\in Q} t_q, \qquad t_{\text{index}} = t_{\text{extract}} + t_{\text{chunk}} + t_{\text{embed}} + t_{\text{store}}
+\end{align}
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Hit@$k$:} Fraction of questions for which the correct page appears among the $k$ retrieved chunks (retrieval recall).
+  \item \textbf{MRR:} Mean Reciprocal Rank, which rewards retrieving the correct page at rank 1.
+  \item \textbf{Keyword Answer Accuracy ($\text{Acc}_{\text{kw}}$):} Fraction of answers containing all required domain key terms.
+  \item \textbf{Semantic Answer Accuracy ($\text{Acc}_{\text{sem}}$):} Binary LLM-as-a-Judge correctness score against the ground-truth reference answer, avoiding false negatives on valid paraphrases.
+  \item \textbf{Out-of-Document Detection:} Fraction of unrelated queries properly intercepted by \texttt{NOT\_IN\_DOCUMENT} and routed to the general-knowledge disclaimer.
+  \item \textbf{Response \& Indexing Time:} Average end-to-end query latency $\bar{t}_{\text{resp}}$ and total ingestion latency $t_{\text{index}}$.
+\end{itemize}
+
+\subsection{Results: Proposed RAG System}
+Table~\ref{tab:results} summarises the retrieval and generation performance of our assistant on the uploaded PDF.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Result}\\
+\midrule
+Retrieval Hit@4 & 83.3\%\\
+Mean Reciprocal Rank (MRR@4) & 0.833\\
+Keyword Answer Accuracy ($\text{Acc}_{\text{kw}}$) & 41.7\%\\
+Semantic Answer Accuracy ($\text{Acc}_{\text{sem}}$) & 83.3\%\\
+Out-of-Document Detection Rate & 100.0\% (5/5)\\
+Average Response Time (RAG) & 7.70 s\\
+Document Indexing Time (12 pages) & 12.30 s\\
+\bottomrule
+\end{tabular}
+\caption{Accuracy and latency performance of the proposed RAG system ($k=4$, chunk size $800$).}
+\label{tab:results}
+\end{table}
+
+\subsection{Comparison with the LLM-Only Baseline}
+Table~\ref{tab:baseline} compares the RAG pipeline against querying the same Gemini model without document retrieval.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{LLM-Only Baseline} & \textbf{Our RAG System}\\
+\midrule
+Keyword Answer Accuracy ($\text{Acc}_{\text{kw}}$) & 8.3\% & 41.7\%\\
+Semantic Answer Accuracy ($\text{Acc}_{\text{sem}}$) & 33.3\% & 83.3\%\\
+Provides Page-Level Citations & No & Yes\\
+Flags Out-of-Document Queries & No & Yes\\
+Average Response Time & 12.30 s & 7.70 s\\
+\bottomrule
+\end{tabular}
+\caption{Comparison between the LLM-only baseline and our RAG pipeline.}
+\label{tab:baseline}
+\end{table}
+
+\subsection{Discussion}
+Retrieval (Hit@4 of 83.3\%) places relevant passages from the uploaded PDF in the prompt
+context for most questions, substantially improving document-specific answer accuracy
+over the LLM-only baseline while attaching verifiable page numbers. Out-of-document
+queries in the test set were all intercepted by the \texttt{NOT\_IN\_DOCUMENT} guard and
+routed to general knowledge with an explicit disclaimer. In the recorded results, the
+average response time was 7.70~s for RAG and 12.30~s for the baseline. Since RAG adds a
+retrieval step, this difference alone does not show that RAG is inherently faster.
+API response times can vary, so repeated trials are needed for a reliable latency
+comparison.
+
+% ====================== 6. LIMITATIONS ======================
+\section{Limitations}
+\begin{itemize}[noitemsep]
+  \item OCR quality drops on untidy handwriting; Tesseract is mainly designed for printed text.
+  \item Fixed-size chunking may split related ideas, and tables or formulas in PDFs are poorly handled.
+  \item Only the top-$k$ chunks are used, so answers needing many parts of a book may be incomplete.
+  \item The system depends on an external API with rate limits and an internet connection.
+  \item The index is not stored permanently and is lost when the Colab session ends.
+  \item Hallucination is reduced but not removed, especially in the general-knowledge fallback.
+  \item The ``not in document'' decision relies on the LLM following the prompt and can be wrong.
+  \item Automatic keyword-based accuracy can mark a correct but differently worded answer as wrong (mitigated in our evaluation by pairing it with an LLM-as-a-Judge semantic check).
+  \item The evaluation uses one document and a small question set, so the results may not generalise.
+\end{itemize}
+
+% ====================== 7. FUTURE WORK ======================
+\section{Future Work}
+\begin{itemize}[noitemsep]
+  \item Hybrid retrieval (BM25 plus embeddings) and cross-encoder re-ranking of retrieved chunks.
+  \item Chat memory and follow-up question handling for document questions.
+  \item Automatic summaries, quizzes and flashcards.
+  \item Multiple documents, persistent vector storage and multilingual support.
+  \item A local open-source LLM option for offline and private use.
+  \item Full RAGAS-style evaluation of faithfulness and answer relevance.
+\end{itemize}
+
+% ====================== 8. CONCLUSION ======================
+\section{Conclusion}
+We built an AI Study Assistant that combines an LLM with retrieval over a student's own
+documents. The system extracts text from typed and scanned PDFs, retrieves relevant
+passages with dense embeddings and FAISS, and generates grounded answers with page
+references. A fallback to general knowledge keeps it useful without an uploaded document,
+while the system tells the user which source was used. Our evaluation on \texttt{GCNN.pdf}
+(12 pages, 12 test questions) showed that retrieval improved semantic accuracy on
+document-specific questions from 33.3\% to 83.3\% (and keyword accuracy from 8.3\% to
+41.7\%) with a Hit@4 of 83.3\%, an MRR of 0.833, and 100.0\% (5/5) out-of-document
+detection. The project shows that RAG is a practical way to make LLMs more reliable for
+study support and provides a base for quizzes, summaries and better retrieval.
+
+% ====================== REFERENCES ======================
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+
+\bibitem{brown2020} T.~Brown et al., ``Language Models are Few-Shot Learners,'' in \textit{NeurIPS}, vol.~33, 2020.
+
+\bibitem{gemini2023} Gemini Team, Google, ``Gemini: A Family of Highly Capable Multimodal Models,'' arXiv:2312.11805, 2023.
+
+\bibitem{ji2023} Z.~Ji et al., ``Survey of Hallucination in Natural Language Generation,'' \textit{ACM Computing Surveys}, vol.~55, no.~12, 2023.
+
+\bibitem{vaswani2017} A.~Vaswani et al., ``Attention Is All You Need,'' in \textit{NeurIPS}, vol.~30, 2017.
+
+\bibitem{devlin2019} J.~Devlin, M.-W.~Chang, K.~Lee and K.~Toutanova, ``BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,'' in \textit{Proc.\ NAACL-HLT}, 2019.
+
+\bibitem{lewis2020} P.~Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' in \textit{NeurIPS}, vol.~33, 2020.
+
+\bibitem{gao2023} Y.~Gao et al., ``Retrieval-Augmented Generation for Large Language Models: A Survey,'' arXiv:2312.10997, 2023.
+
+\bibitem{karpukhin2020} V.~Karpukhin et al., ``Dense Passage Retrieval for Open-Domain Question Answering,'' in \textit{Proc.\ EMNLP}, 2020.
+
+\bibitem{robertson2009} S.~Robertson and H.~Zaragoza, ``The Probabilistic Relevance Framework: BM25 and Beyond,'' \textit{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, 2009.
+
+\bibitem{reimers2019} N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,'' in \textit{Proc.\ EMNLP-IJCNLP}, 2019.
+
+\bibitem{wang2020} W.~Wang et al., ``MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers,'' in \textit{NeurIPS}, vol.~33, 2020.
+
+\bibitem{johnson2021} J.~Johnson, M.~Douze and H.~J\'egou, ``Billion-Scale Similarity Search with GPUs,'' \textit{IEEE Trans.\ Big Data}, vol.~7, no.~3, pp.~535--547, 2021.
+
+\bibitem{douze2024} M.~Douze et al., ``The Faiss Library,'' arXiv:2401.08281, 2024.
+
+\bibitem{smith2007} R.~Smith, ``An Overview of the Tesseract OCR Engine,'' in \textit{Proc.\ ICDAR}, 2007.
+
+\bibitem{liu2023} N.~F.~Liu et al., ``Lost in the Middle: How Language Models Use Long Contexts,'' \textit{Trans.\ ACL}, vol.~12, 2024.
+
+\bibitem{es2023} S.~Es, J.~James, L.~Espinosa-Anke and S.~Schockaert, ``RAGAS: Automated Evaluation of Retrieval Augmented Generation,'' arXiv:2309.15217, 2023.
+
+\bibitem{zheng2023} L.~Zheng et al., ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' arXiv:2306.05685, 2023.
+
+\bibitem{chase2022} H.~Chase, ``LangChain,'' 2022. [Online]. Available: \url{https://github.com/langchain-ai/langchain}
+
+\bibitem{abid2019} A.~Abid et al., ``Gradio: Hassle-Free Sharing and Testing of ML Models in the Wild,'' arXiv:1906.02569, 2019.
+
+\bibitem{kasneci2023} E.~Kasneci et al., ``ChatGPT for Good? On Opportunities and Challenges of Large Language Models for Education,'' \textit{Learning and Individual Differences}, vol.~103, 102274, 2023.
+
+\bibitem{swacha2025} J.~Swacha and M.~Gracel, ``Retrieval-Augmented Generation (RAG) Chatbots for Education: A Survey of Applications,'' \textit{Applied Sciences}, vol.~15, no.~8, 4234, 2025.
+
+\bibitem{li2025} Z.~Li et al., ``Retrieval-Augmented Generation for Educational Application: A Systematic Survey,'' \textit{Computers and Education: Artificial Intelligence}, vol.~8, 100417, 2025.
+
+\bibitem{thway2024} M.~Thway et al., ``Battling Botpoop using GenAI for Higher Education: A Study of a Retrieval Augmented Generation Chatbot's Impact on Learning,'' arXiv:2406.07796, 2024.
+
+\bibitem{asai2024} A.~Asai, Z.~Wu, Y.~Wang, A.~Sil and H.~Hajishirzi, ``Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection,'' in \textit{Proc.\ ICLR}, 2024.
+
+\end{thebibliography}
+
+\end{document}
